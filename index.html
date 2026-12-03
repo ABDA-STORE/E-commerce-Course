@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كورس التجارة الإلكترونية والاستيراد إلى ليبيا | من فكرة المنتج إلى باب بيتك</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#090D16',
+              surface: '#111726',
+              card: '#161F33',
+              border: '#23304A',
+              orange: '#FF5A1F',
+              amber: '#F59E0B',
+              accent: '#FF7A00',
+              accentGlow: 'rgba(255, 90, 31, 0.25)',
+              success: '#10B981',
+            }
+          },
+          boxShadow: {
+            glow: '0 0 25px -5px rgba(255, 90, 31, 0.45)',
+            glowCyan: '0 0 25px -5px rgba(59, 130, 246, 0.35)',
+            cardHover: '0 12px 30px -10px rgba(0, 0, 0, 0.5)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #090D16;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #FFF 20%, #F59E0B 60%, #FF5A1F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-gradient {
+      background: linear-gradient(90deg, rgba(255, 90, 31, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 31, 51, 0.85) 0%, rgba(17, 23, 38, 0.98) 100%);
+      border: 1px solid rgba(35, 48, 74, 0.8);
+      backdrop-filter: blur(12px);
+    }
+
+    .pulse-glow {
+      animation: pulse-glow 2.5s infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 90, 31, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(255, 90, 31, 0.65);
+      }
+    }
+
+    .accordion-content {
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease-in-out;
+    }
+
+    /* Single-Row Continuous Marquee (Right to Left) */
+    @keyframes marqueeRTL {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(50%);
+      }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeRTL 26s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-wrapper:active .marquee-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-orange selection:text-white antialiased">
+
+  <!-- ==================== 1. TOP STICKY ANNOUNCEMENT BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-gradient-to-r from-zinc-950 via-brand-orange to-amber-600 text-white shadow-lg text-xs md:text-sm border-b border-amber-400/30">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-white animate-ping"></span>
+        <span class="font-extrabold">🖤🤍 عرض بمناسبة الجمعة البيضاء:</span>
+        <span class="hidden sm:inline text-orange-100">خصم 67% على كورس الاستيراد والتجارة الإلكترونية في ليبيا</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-bold bg-black/40 px-2.5 py-1 rounded-lg border border-white/25" id="top-timer">
+          <span class="text-amber-300 font-sans font-bold hidden xs:inline">ينتهي خلال:</span>
+          <span><span id="top-days">02</span>ي</span> :
+          <span><span id="top-hours">14</span>س</span> :
+          <span><span id="top-minutes">38</span>د</span> :
+          <span><span id="top-seconds">45</span>ث</span>
+        </div>
+        <span class="text-xs bg-white/20 text-white px-2 py-0.5 rounded font-semibold hidden md:inline">متبقي 7 مقاعد فقط</span>
+        <button onclick="scrollToOffer()" class="bg-white text-gray-900 hover:bg-gray-100 px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 shadow-sm cursor-pointer">
+          <span>احجز مقعدك</span>
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+      <div class="absolute -top-40 right-1/4 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/3 left-10 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- Pre-headline Badge -->
+        <div class="flex justify-center mb-6">
+          <div class="badge-gradient text-brand-orange text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+            <i data-lucide="plane-takeoff" class="w-4 h-4 text-amber-400"></i>
+            <span>من الصين ومنصات الشراء العالمية مباشرة إلى باب بيتك في ليبيا 🇱🇾</span>
+          </div>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center text-white leading-tight md:leading-snug max-w-4xl mx-auto mb-6">
+          تعلّم الاستيراد والتجارة الإلكترونية في <span class="gradient-text">ليبيا خطوة بخطوة.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg md:text-xl text-gray-300 text-center max-w-3xl mx-auto leading-relaxed mb-10">
+          كورس عملي خطوة بخطوة يعلمك اختيار المنتج، الشراء والشحن من المنصات العالمية، والتسويق والتوصيل حتى استلام أرباحك.
+        </p>
+
+        <!-- Hero Content Grid: Oversized Platforms Showcase + Direct Offer Box -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center max-w-6xl mx-auto">
+          
+          <!-- Visual: Oversized 5 Global Platforms Showcase (Left-to-Right Animation) -->
+          <div class="lg:col-span-7 relative">
+            <div class="glass-card rounded-3xl p-5 sm:p-8 border border-brand-border/90 shadow-2xl relative overflow-hidden">
+              <div class="absolute -top-20 -left-20 w-56 h-56 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+              <div class="absolute -bottom-20 -right-20 w-56 h-56 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-brand-border/70 mb-6">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-brand-orange animate-pulse"></span>
+                  <span class="text-sm sm:text-base font-extrabold text-white">المنصات العالمية المشروحة عملياً في الكورس</span>
+                </div>
+                <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+                  5 منصات عالمية • تطبيق خطوة بخطوة
+                </span>
+              </div>
+
+              <!-- Single-Row Continuous News-Style Marquee (Right to Left) -->
+              <div dir="rtl" class="marquee-wrapper py-2">
+                <div class="marquee-track gap-4 sm:gap-5">
+                  
+                  <!-- Group 1 (Original 5 Platforms) -->
+                  <div class="flex items-stretch gap-4 sm:gap-5 pl-4 sm:pl-5">
+                    
+                    <!-- 1. Alibaba -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#FF6A00]/20 via-brand-card to-brand-surface border-2 border-[#FF6A00]/50 hover:border-[#FF6A00] shadow-[0_0_25px_-8px_rgba(255,106,0,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-[#FF6A00]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/798/non_2x/alibaba-logo-rounded-alibaba-logo-free-png.png" alt="Alibaba Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/FF6A00/FFFFFF?text=Alibaba'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">Alibaba</span>
+                      <span class="text-xs font-bold text-[#FF9B42] mt-1">الاستيراد بالجملة مباشرة</span>
+                    </div>
+
+                    <!-- 2. AliExpress -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#E62E04]/20 via-brand-card to-brand-surface border-2 border-[#E62E04]/50 hover:border-[#E62E04] shadow-[0_0_25px_-8px_rgba(230,46,4,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-[#E62E04]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/803/non_2x/aliexpress-logo-rounded-aliexpress-logo-free-png.png" alt="AliExpress Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/E62E04/FFFFFF?text=AliExpress'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">AliExpress</span>
+                      <span class="text-xs font-bold text-[#FF7A59] mt-1">كميات صغيرة وعينات</span>
+                    </div>
+
+                    <!-- 3. SHEIN -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-white/15 via-brand-card to-brand-surface border-2 border-white/40 hover:border-white shadow-[0_0_25px_-8px_rgba(255,255,255,0.3)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-white flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/813/non_2x/shein-logo-rounded-shein-logo-free-png.png" alt="SHEIN Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/000000/FFFFFF?text=SHEIN'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-[0.16em] text-white">SHEIN</span>
+                      <span class="text-xs font-bold text-gray-300 mt-1">الأزياء والإكسسوارات العصرية</span>
+                    </div>
+
+                    <!-- 4. Amazon -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#FF9900]/20 via-brand-card to-brand-surface border-2 border-[#FF9900]/50 hover:border-[#FF9900] shadow-[0_0_25px_-8px_rgba(255,153,0,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-3 border border-[#FF9900]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://images.icon-icons.com/159/PNG/256/amazon_22471.png" alt="Amazon Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/FF9900/000000?text=Amazon'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">Amazon</span>
+                      <span class="text-xs font-bold text-[#FFB84D] mt-1">المنتجات العالمية المميزة</span>
+                    </div>
+
+                    <!-- 5. eBay -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#0064D2]/20 via-brand-card to-brand-surface border-2 border-blue-400/50 hover:border-blue-400 shadow-[0_0_25px_-8px_rgba(0,100,210,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://images.icon-icons.com/3041/PNG/512/ebay_logo_icon_189246.png" alt="eBay Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/0064D2/FFFFFF?text=eBay'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">eBay</span>
+                      <span class="text-xs font-bold text-blue-300 mt-1">الصفقات والمنتجات النادرة</span>
+                    </div>
+
+                  </div>
+
+                  <!-- Group 2 (Seamless Duplicate for Infinite Loop) -->
+                  <div class="flex items-stretch gap-4 sm:gap-5 pl-4 sm:pl-5" aria-hidden="true">
+                    
+                    <!-- 1. Alibaba -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#FF6A00]/20 via-brand-card to-brand-surface border-2 border-[#FF6A00]/50 hover:border-[#FF6A00] shadow-[0_0_25px_-8px_rgba(255,106,0,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-[#FF6A00]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/798/non_2x/alibaba-logo-rounded-alibaba-logo-free-png.png" alt="Alibaba Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/FF6A00/FFFFFF?text=Alibaba'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">Alibaba</span>
+                      <span class="text-xs font-bold text-[#FF9B42] mt-1">الاستيراد بالجملة مباشرة</span>
+                    </div>
+
+                    <!-- 2. AliExpress -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#E62E04]/20 via-brand-card to-brand-surface border-2 border-[#E62E04]/50 hover:border-[#E62E04] shadow-[0_0_25px_-8px_rgba(230,46,4,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-[#E62E04]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/803/non_2x/aliexpress-logo-rounded-aliexpress-logo-free-png.png" alt="AliExpress Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/E62E04/FFFFFF?text=AliExpress'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">AliExpress</span>
+                      <span class="text-xs font-bold text-[#FF7A59] mt-1">كميات صغيرة وعينات</span>
+                    </div>
+
+                    <!-- 3. SHEIN -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-white/15 via-brand-card to-brand-surface border-2 border-white/40 hover:border-white shadow-[0_0_25px_-8px_rgba(255,255,255,0.3)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 border border-white flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://static.vecteezy.com/system/resources/previews/054/650/813/non_2x/shein-logo-rounded-shein-logo-free-png.png" alt="SHEIN Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/000000/FFFFFF?text=SHEIN'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-[0.16em] text-white">SHEIN</span>
+                      <span class="text-xs font-bold text-gray-300 mt-1">الأزياء والإكسسوارات العصرية</span>
+                    </div>
+
+                    <!-- 4. Amazon -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#FF9900]/20 via-brand-card to-brand-surface border-2 border-[#FF9900]/50 hover:border-[#FF9900] shadow-[0_0_25px_-8px_rgba(255,153,0,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-3 border border-[#FF9900]/40 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://images.icon-icons.com/159/PNG/256/amazon_22471.png" alt="Amazon Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/FF9900/000000?text=Amazon'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">Amazon</span>
+                      <span class="text-xs font-bold text-[#FFB84D] mt-1">المنتجات العالمية المميزة</span>
+                    </div>
+
+                    <!-- 5. eBay -->
+                    <div class="w-44 sm:w-48 flex-shrink-0 group rounded-2xl p-5 bg-gradient-to-b from-[#0064D2]/20 via-brand-card to-brand-surface border-2 border-blue-400/50 hover:border-blue-400 shadow-[0_0_25px_-8px_rgba(0,100,210,0.45)] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                      <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                        <img src="https://images.icon-icons.com/3041/PNG/512/ebay_logo_icon_189246.png" alt="eBay Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/96x96/0064D2/FFFFFF?text=eBay'">
+                      </div>
+                      <span dir="ltr" class="text-lg sm:text-xl font-black tracking-tight text-white">eBay</span>
+                      <span class="text-xs font-bold text-blue-300 mt-1">الصفقات والمنتجات النادرة</span>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Bottom Logistics Note -->
+              <div dir="rtl" class="mt-6 bg-brand-navy/85 border border-amber-500/30 p-3.5 rounded-2xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-orange/20 flex items-center justify-center text-brand-orange flex-shrink-0">
+                  <i data-lucide="package-check" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs sm:text-sm">
+                  <p class="font-bold text-white">من الشراء المباشر إلى الشحن والتوصيل داخل ليبيا 🇱🇾</p>
+                  <p class="text-gray-400 text-[11px] sm:text-xs">شرح كامل لطريقة الطلب، الدفع الآمن، عناوين الشحن الدولي، وحساب التكلفة الواصلة</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Offer Box -->
+          <div id="hero-offer-box" class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-6 sm:p-7 border-2 border-brand-orange/60 shadow-glow relative">
+              <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-zinc-900 via-brand-orange to-amber-600 text-white text-xs font-black px-3.5 py-1 rounded-full shadow-md border border-amber-400/40">
+                🖤🤍 عرض بمناسبة الجمعة البيضاء
+              </div>
+
+              <div class="text-right mb-4 mt-1">
+                <span class="text-xs uppercase tracking-wider text-amber-400 block font-bold">خصم الجمعة البيضاء الحصري • ينتهي قريباً</span>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span class="text-4xl sm:text-5xl font-black text-white">69 <span class="text-2xl sm:text-3xl font-extrabold text-brand-orange">د.ل</span></span>
+                  <span class="text-xl text-gray-400 line-through decoration-red-500 decoration-2">150 د.ل</span>
+                  <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/30">وفّر 81 د.ل الآن</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">السعر بالدينار الليبي • دفع لمرة واحدة ووصول دائم</p>
+              </div>
+
+              <!-- Live Countdown Box inside Hero Offer -->
+              <div class="bg-brand-navy/90 border border-brand-orange/40 rounded-xl p-3 mb-4">
+                <div class="text-[11px] text-center text-amber-300 font-bold mb-2 flex items-center justify-center gap-1.5">
+                  <i data-lucide="timer" class="w-3.5 h-3.5 text-brand-orange"></i>
+                  <span>الوقت المتبقي لانتهاء عرض الجمعة البيضاء:</span>
+                </div>
+                <div dir="ltr" class="grid grid-cols-4 gap-2 text-center font-mono">
+                  <div class="bg-brand-card border border-brand-border rounded-lg py-1.5">
+                    <span id="hero-days" class="text-base sm:text-lg font-black text-white block leading-none">02</span>
+                    <span class="text-[10px] text-gray-400 font-sans">يوم</span>
+                  </div>
+                  <div class="bg-brand-card border border-brand-border rounded-lg py-1.5">
+                    <span id="hero-hours" class="text-base sm:text-lg font-black text-white block leading-none">14</span>
+                    <span class="text-[10px] text-gray-400 font-sans">ساعة</span>
+                  </div>
+                  <div class="bg-brand-card border border-brand-border rounded-lg py-1.5">
+                    <span id="hero-minutes" class="text-base sm:text-lg font-black text-amber-400 block leading-none">38</span>
+                    <span class="text-[10px] text-gray-400 font-sans">دقيقة</span>
+                  </div>
+                  <div class="bg-brand-card border border-brand-border rounded-lg py-1.5">
+                    <span id="hero-seconds" class="text-base sm:text-lg font-black text-brand-orange block leading-none">45</span>
+                    <span class="text-[10px] text-gray-400 font-sans">ثانية</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Offer Bullets -->
+              <ul class="space-y-2.5 text-xs sm:text-sm text-gray-200 mb-6 border-y border-brand-border/60 py-4">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>شرح 4 وحدات متكاملة (25 درساً عملياً • أكثر من 5 ساعات)</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>تطبيق عملي على Alibaba وAliExpress وSHEIN وAmazon وeBay</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>نموذج تقييم المنتج من 100 نقطة + شيت حساب الأرباح الصافية</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>قوالب مراسلة الموردين والتفاوض الآمن والشحن إلى ليبيا</span>
+                </li>
+              </ul>
+
+              <!-- CTA Button -->
+              <button onclick="openCheckoutModal()" class="pulse-glow w-full bg-gradient-to-l from-brand-orange via-amber-500 to-brand-orange bg-size-200 hover:opacity-95 text-white font-extrabold py-4 px-6 rounded-xl text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition active:scale-95 cursor-pointer">
+                <span>احصل على الكورس وابدأ الآن</span>
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+              </button>
+
+              <!-- Place A: Libyan Payment Methods Strip inside Hero Offer Box -->
+              <div class="mt-4 bg-brand-navy/90 border border-brand-border/80 rounded-xl p-3 text-center">
+                <p class="text-[11px] sm:text-xs font-bold text-gray-200 mb-2.5 leading-relaxed">
+                  كل وسائل الدفع متوفرة: <span class="text-amber-400">كاش • حوالة بنكية • لي باي (LYPay) • وان باي (OnePay) • بطاقة مصرفية</span>
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                  <div class="bg-white rounded-lg px-2.5 py-1.5 h-9 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://speedly.ly/payment/images/lypay.png" alt="LYPay لي باي" class="h-6 w-auto object-contain" onerror="this.src='https://placehold.co/80x30/FFFFFF/090D16?text=LYPay'">
+                  </div>
+                  <div class="bg-white rounded-lg px-2.5 py-1.5 h-9 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://cdn-bucket.ezone.ly/sites/d7c0a314-d968-418b-9b09-63db5edd3c32/1773277195859-16fcce3e.png" alt="OnePay وان باي" class="h-6 w-auto object-contain" onerror="this.src='https://placehold.co/80x30/FFFFFF/090D16?text=OnePay'">
+                  </div>
+                  <div class="bg-white rounded-lg px-2.5 py-1.5 h-9 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://shop.alyam.com.ly/wp-content/uploads/2022/08/all-large.png" alt="البطاقات المصرفية الليبية" class="h-6 w-auto object-contain" onerror="this.src='https://placehold.co/120x30/FFFFFF/090D16?text=Cards'">
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center justify-center gap-2 text-xs text-gray-400 text-center">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                <span>دفع فوري وآمن • وصول دائم عبر الواتساب والمنصة</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROOF METRICS BAR ==================== -->
+    <section class="border-y border-brand-border bg-brand-surface/60 py-8 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          
+          <div class="p-3">
+            <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1 font-mono tracking-tight">4 وحدات</div>
+            <div class="text-xs sm:text-sm text-gray-400 font-medium">منهج متكامل من الصفر للاحتراف</div>
+          </div>
+
+          <div class="p-3">
+            <div class="text-3xl sm:text-4xl font-extrabold text-amber-400 mb-1 flex items-center justify-center gap-1 font-mono">
+              <span>+5 ساعات</span>
+              <i data-lucide="clock" class="w-5 h-5 text-amber-400"></i>
+            </div>
+            <div class="text-xs sm:text-sm text-gray-400 font-medium">تدريب عملي ومركّز (25 درساً)</div>
+          </div>
+
+          <div class="p-3">
+            <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1 font-mono">5 منصات</div>
+            <div class="text-xs sm:text-sm text-gray-400 font-medium">Alibaba • AliExpress • SHEIN • Amazon • eBay</div>
+          </div>
+
+          <div class="p-3">
+            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 mb-1 font-mono">100%</div>
+            <div class="text-xs sm:text-sm text-gray-400 font-medium">تطبيق عملي للسوق الليبي</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. AUDIENCE QUALIFIER ==================== -->
+    <section class="py-20 bg-brand-navy">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14">
+          <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-wider">حدد موقعك قبل أن تبدأ</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">لمن تم تصميم هذا الكورس تحديداً؟</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">وفر وقتك وأموالك، تأكد أولاً إن كان هذا المحتوى مناسباً لأهدافك الحالية في التجارة والاستيراد.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Fits you -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-emerald-500 shadow-lg relative">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+              <i data-lucide="check-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">✅ هذا الكورس مناسب جداً لك إذا كنت:</h3>
+            <ul class="space-y-3.5 text-sm sm:text-base text-gray-300">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                <span>تريد استيراد بضائع ومنتجات من الصين ومنصات التسوق العالمية إلى ليبيا دون وسيط يأخذ أرباحك.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                <span>مبتدئاً برأس مال محدود وتريد معرفة كيفية اختبار المنتجات بكميات صغيرة قبل التوسع.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                <span>تعاني من مشاكل الدفع الإلكتروني وعناوين الشحن وتريد الآلية الصحيحة والمجربة من داخل ليبيا.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+                <span>تريد تسويق منتجاتك باحترافية على فيسبوك وإنستغرام والتعامل مع شركات التوصيل المحلي.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Doesn't fit you -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-red-500 shadow-lg relative">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 mb-5">
+              <i data-lucide="x-circle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-4">❌ هذا الكورس غير مناسب لك إطلاقاً إذا:</h3>
+            <ul class="space-y-3.5 text-sm sm:text-base text-gray-300">
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5"></i>
+                <span>تبحث عن "الثراء السريع" وتتوقع جني الأرباح دون بذل مجهود في البحث والتحليل والمتابعة.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5"></i>
+                <span>غير مستعد لتخصيص وقت يومي لتطبيق الدروس والتواصل مع الموردين وتجربة الإعلانات.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5"></i>
+                <span>تبحث عن معلومات نظرية فقط ولا تنوي إطلاق مشروع تجاري فعلي على أرض الواقع.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CORE OUTCOMES ==================== -->
+    <section class="py-20 bg-brand-surface relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="text-center mb-14">
+          <span class="text-amber-400 text-xs sm:text-sm font-bold uppercase tracking-wider">مخرجات ملموسة ومهارات عملية</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">ماذا ستتعلم وتتقن عملياً؟</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">سيستم متكامل يحميك من الخسارة ويمنحك السيطرة الكاملة على مشروعك.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 border border-brand-border hover:border-brand-orange/60 transition">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange">
+                <i data-lucide="crosshair" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-brand-orange font-bold uppercase">المهارة الأولى</span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">فحص وتقييم المنتج بمعايير 100 نقطة</h3>
+              </div>
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              كيف تميز بين المنتج الرابح والعادي، وتقيس حجم الطلب المحلي في ليبيا، وتتجنب المنتجات ذات المخاطر العالية أو هوامش الربح الضعيفة.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 sm:p-7 border border-brand-border hover:border-brand-orange/60 transition">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange">
+                <i data-lucide="container" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-brand-orange font-bold uppercase">المهارة الثانية</span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">الشحن الدولي والدفع الآمن إلى ليبيا</h3>
+              </div>
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              فهم الشحن الجوي والبحري، واستخدام عناوين المستودعات الصينية، والتفاوض مع الموردين، وإتمام الدفع بأمان عبر بطاقات الدفع الإلكتروني والضمان التجاري.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 sm:p-7 border border-brand-border hover:border-brand-orange/60 transition">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange">
+                <i data-lucide="calculator" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-brand-orange font-bold uppercase">المهارة الثالثة</span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">حساب التكلفة الواصلة والتسعير الدقيق</h3>
+              </div>
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              حساب مصاريف وصول البضاعة للمخزن بدقة، وتحديد سقف مصاريف الإعلانات، وحساب الربح الصافي بعد خصم التوصيل ونسب الرجوع في السوق الليبي.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 sm:p-7 border border-brand-border hover:border-brand-orange/60 transition">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange">
+                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-brand-orange font-bold uppercase">المهارة الرابعة</span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">احتراف الشراء من 5 منصات عالمية</h3>
+              </div>
+            </div>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              تطبيق عملي خطوة بخطوة للشراء من Alibaba وAliExpress وSHEIN وAmazon وeBay، وكيفية اختيار المنصة الأنسب حسب ميزانيتك ونوع المنتج.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. COURSE CURRICULUM (ACTUAL MODULES & LESSONS ACCORDION) ==================== -->
+    <section class="py-20 bg-brand-navy" id="curriculum">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14">
+          <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-wider">المنهج الكامل والتفصيلي</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">محتوى الكورس: 4 وحدات متكاملة (+5 ساعات تدريبية)</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2">انقر على أي وحدة لاستعراض قائمة الدروس ومدتها الزمنية بالتفصيل.</p>
+        </div>
+
+        <!-- Accordion Container -->
+        <div class="space-y-5" id="curriculum-accordion">
+          
+          <!-- UNIT 1 -->
+          <div class="glass-card rounded-2xl border border-brand-border overflow-hidden transition-all duration-300 shadow-md">
+            <button onclick="toggleAccordion(1)" class="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 hover:bg-brand-card/60 transition cursor-pointer">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-orange to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-md flex-shrink-0">
+                  01
+                </span>
+                <div>
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <h3 class="font-extrabold text-white text-base sm:text-lg">الوحدة الأولى: المنتجات الرابحة واستراتيجيات الاختيار</h3>
+                    <span class="text-[11px] bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-2 py-0.5 rounded-full font-bold">5 دروس</span>
+                    <span class="text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono font-bold">المدة: 55:28</span>
+                  </div>
+                  <p class="text-xs text-gray-400">الدروس 1–5 • معايير اختيار المنتج الرابح وتقييمه قبل قرار الشراء</p>
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center border border-brand-border flex-shrink-0">
+                <i data-lucide="chevron-down" id="acc-icon-1" class="w-5 h-5 text-gray-300 transition-transform duration-300"></i>
+              </div>
+            </button>
+
+            <!-- Unit 1 Lessons List -->
+            <div id="acc-content-1" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/80 px-4 sm:px-6 border-t border-brand-border/60">
+              <div class="py-4 space-y-2.5">
+                
+                <!-- Lesson 1 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">1. مفهوم المنتج الرابح ومعاييره الأساسية</span>
+                      <span class="text-[11px] text-gray-400">شرح مبسط: شن هو المنتج الرابح وكيف تميزه في السوق</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">07:57</span>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">2. تصنيف المنتجات وأنواعها في التجارة الإلكترونية</span>
+                      <span class="text-[11px] text-gray-400">شرح عملي: أنواع المنتجات والاختيار الأنسب للمبتدئين</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">14:04</span>
+                </div>
+
+                <!-- Lesson 3 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">3. منهجية البحث واستكشاف المنتجات الرابحة</span>
+                      <span class="text-[11px] text-gray-400">خطوات البحث عن المنتج الرابح واقتناص الفرص الرائجة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">09:54</span>
+                </div>
+
+                <!-- Lesson 4 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">4. مصادر الحصول على المنتج: السوق المحلي مقابل الاستيراد</span>
+                      <span class="text-[11px] text-gray-400">من وين تحصل المنتج ومتى تختار التوريد المحلي أو الاستيراد الخارجي</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">07:54</span>
+                </div>
+
+                <!-- Lesson 5 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-emerald-400 flex-shrink-0">
+                      <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-emerald-300 block">5. تقييم وتحليل جدوى المنتج الرابح قبل الشراء</span>
+                      <span class="text-[11px] text-gray-400">تحليل المنتج الرابح قبل قرار الشراء لضمان الربحية وتفادي الخسارة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-emerald-400 font-mono font-bold bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30 flex-shrink-0">15:49</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIT 2 -->
+          <div class="glass-card rounded-2xl border border-brand-border overflow-hidden transition-all duration-300 shadow-md">
+            <button onclick="toggleAccordion(2)" class="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 hover:bg-brand-card/60 transition cursor-pointer">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-orange to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-md flex-shrink-0">
+                  02
+                </span>
+                <div>
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <h3 class="font-extrabold text-white text-base sm:text-lg">الوحدة الثانية: التوريد، الشحن، وطرق الدفع</h3>
+                    <span class="text-[11px] bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-2 py-0.5 rounded-full font-bold">6 دروس</span>
+                    <span class="text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono font-bold">المدة: 01:50:56</span>
+                  </div>
+                  <p class="text-xs text-gray-400">الدروس 6–11 • التعامل مع علي بابا، الشحن الدولي الكامل، وحلول الدفع في ليبيا</p>
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center border border-brand-border flex-shrink-0">
+                <i data-lucide="chevron-down" id="acc-icon-2" class="w-5 h-5 text-gray-300 transition-transform duration-300"></i>
+              </div>
+            </button>
+
+            <!-- Unit 2 Lessons List -->
+            <div id="acc-content-2" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/80 px-4 sm:px-6 border-t border-brand-border/60">
+              <div class="py-4 space-y-2.5">
+                
+                <!-- Lesson 6 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">6. شرح واجهة منصة علي بابا وأدواتها</span>
+                      <span class="text-[11px] text-gray-400">شرح واجهة التطبيق وأهم الأقسام والأدوات الأساسية للمستورد</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">04:13</span>
+                </div>
+
+                <!-- Lesson 7 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">7. معايير البحث عن المورد الموثوق واختياره</span>
+                      <span class="text-[11px] text-gray-400">البحث واختيار المورد الصحيح وتجنب الوسطاء والمحتالين</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">20:25</span>
+                </div>
+
+                <!-- Lesson 8 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">8. أصول التواصل والتفاوض الفعّال مع الموردين</span>
+                      <span class="text-[11px] text-gray-400">مراسلة المورد باحترافية للحصول على أفضل سعر وأقل كمية طلب</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">19:57</span>
+                </div>
+
+                <!-- Lesson 9 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-amber-400 flex-shrink-0">
+                      <i data-lucide="plane" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-amber-300 block">9. الشحن الدولي خطوة بخطوة: الإجراءات واللوجستيات</span>
+                      <span class="text-[11px] text-gray-400">الشحن الدولي كامل من مستودعات الصين حتى وصول الشحنة لليبيا</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 flex-shrink-0">25:26</span>
+                </div>
+
+                <!-- Lesson 10 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">10. آليات الدفع الآمن وحماية المعاملات على علي بابا</span>
+                      <span class="text-[11px] text-gray-400">طريقة الدفع الآمن في علي بابا وحماية أموالك عبر Trade Assurance</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-amber-400 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">19:08</span>
+                </div>
+
+                <!-- Lesson 11 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-emerald-400 flex-shrink-0">
+                      <i data-lucide="credit-card" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-emerald-300 block">11. حلول وطرق الدفع الإلكتروني المتاحة في ليبيا</span>
+                      <span class="text-[11px] text-gray-400">طرق ووسائل الدفع في ليبيا والبطاقات البنكية المتاحة للمشتري</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-emerald-400 font-mono font-bold bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30 flex-shrink-0">22:30</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIT 3 -->
+          <div class="glass-card rounded-2xl border border-brand-border overflow-hidden transition-all duration-300 shadow-md">
+            <button onclick="toggleAccordion(3)" class="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 hover:bg-brand-card/60 transition cursor-pointer">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-orange to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-md flex-shrink-0">
+                  03
+                </span>
+                <div>
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <h3 class="font-extrabold text-white text-base sm:text-lg">الوحدة الثالثة: حوّل المنتج إلى مشروع مربح</h3>
+                    <span class="text-[11px] bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-2 py-0.5 rounded-full font-bold">8 دروس</span>
+                    <span class="text-[11px] bg-blue-500/15 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full font-mono font-bold">~ 01:55:00</span>
+                    <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full font-bold">تُضاف تباعاً</span>
+                  </div>
+                  <p class="text-xs text-gray-400">الدروس 12–19 • التسعير، الإعلانات الممولة، التوصيل المحلي في ليبيا وحساب صافي الربح</p>
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center border border-brand-border flex-shrink-0">
+                <i data-lucide="chevron-down" id="acc-icon-3" class="w-5 h-5 text-gray-300 transition-transform duration-300"></i>
+              </div>
+            </button>
+
+            <!-- Unit 3 Lessons List -->
+            <div id="acc-content-3" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/80 px-4 sm:px-6 border-t border-brand-border/60">
+              <div class="py-4 space-y-2.5">
+                
+                <!-- Lesson 12 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">12. حساب التكلفة الحقيقية للمنتج من الشراء إلى وصوله للمخزن</span>
+                      <span class="text-[11px] text-gray-400">جمع سعر الشراء + الشحن الدولي + الرسوم اللوجستية بدقة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 14:20</span>
+                </div>
+
+                <!-- Lesson 13 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">13. تسعير المنتج بطريقة صحيحة وتحديد هامش الربح</span>
+                      <span class="text-[11px] text-gray-400">معادلات التسعير المناسبة للقدرة الشرائية في السوق الليبي</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 12:45</span>
+                </div>
+
+                <!-- Lesson 14 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">14. حساب أقصى تكلفة إعلان مسموح بها للحصول على طلب</span>
+                      <span class="text-[11px] text-gray-400">تحديد سقف تكلفة النتيجة (CPA) لحماية ميزانيتك الإعلانية</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 11:30</span>
+                </div>
+
+                <!-- Lesson 15 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">15. تجهيز المنتج للبيع: الصور، الفيديو، العرض، وكتابة المحتوى</span>
+                      <span class="text-[11px] text-gray-400">إعداد مواد تسويقية مقنعة وصياغة عروض ترفع نسبة الشراء</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 16:15</span>
+                </div>
+
+                <!-- Lesson 16 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">16. إنشاء صفحة بيع أو واجهة بسيطة لعرض المنتج</span>
+                      <span class="text-[11px] text-gray-400">تصميم واجهة طلب سريعة تستقبل بيانات الزبون بسلاسة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 18:40</span>
+                </div>
+
+                <!-- Lesson 17 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-amber-400 flex-shrink-0">
+                      <i data-lucide="target" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-amber-300 block">17. إنشاء حملة إعلانية على Facebook وInstagram خطوة بخطوة</span>
+                      <span class="text-[11px] text-gray-400">ضبط الاستهداف والميزانية لإطلاق حملتك الأولى بنجاح</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 21:10</span>
+                </div>
+
+                <!-- Lesson 18 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-emerald-400 flex-shrink-0">
+                      <i data-lucide="truck" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-emerald-300 block">18. شركات التوصيل المحلي في ليبيا وإدارة المرتجعات</span>
+                      <span class="text-[11px] text-gray-400">اختيار شركة التوصيل الأنسب وتقليل نسبة الطلبيات الملغاة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 11:50</span>
+                </div>
+
+                <!-- Lesson 19 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">19. حساب الربح الصافي بعد الإعلان والتوصيل والطلبات غير المستلمة</span>
+                      <span class="text-[11px] text-gray-400">تصفية الحسابات النهائية ومعرفة العائد الصافي الحقيقي</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 08:30</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- UNIT 4 -->
+          <div class="glass-card rounded-2xl border border-brand-border overflow-hidden transition-all duration-300 shadow-md">
+            <button onclick="toggleAccordion(4)" class="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 hover:bg-brand-card/60 transition cursor-pointer">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-orange to-amber-500 text-white font-extrabold flex items-center justify-center text-sm shadow-md flex-shrink-0">
+                  04
+                </span>
+                <div>
+                  <div class="flex items-center gap-2 mb-1 flex-wrap">
+                    <h3 class="font-extrabold text-white text-base sm:text-lg">الوحدة الرابعة: أتقن الشراء من منصات التسوق</h3>
+                    <span class="text-[11px] bg-brand-orange/20 text-brand-orange border border-brand-orange/30 px-2 py-0.5 rounded-full font-bold">6 دروس</span>
+                    <span class="text-[11px] bg-blue-500/15 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full font-mono font-bold">~ 01:22:00</span>
+                    <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full font-bold">تُضاف تباعاً</span>
+                  </div>
+                  <p class="text-xs text-gray-400">الدروس 20–25 • التطبيق العملي على AliExpress وSHEIN وAmazon وeBay</p>
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-full bg-brand-card flex items-center justify-center border border-brand-border flex-shrink-0">
+                <i data-lucide="chevron-down" id="acc-icon-4" class="w-5 h-5 text-gray-300 transition-transform duration-300"></i>
+              </div>
+            </button>
+
+            <!-- Unit 4 Lessons List -->
+            <div id="acc-content-4" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/80 px-4 sm:px-6 border-t border-brand-border/60">
+              <div class="py-4 space-y-2.5">
+                
+                <!-- Lesson 20 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">20. الفرق بين الشراء الشخصي والاستيراد التجاري</span>
+                      <span class="text-[11px] text-gray-400">القواعد الجمركية والكميات المسموحة لتجنب أي عوائق</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 09:15</span>
+                </div>
+
+                <!-- Lesson 21 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">21. الشراء من AliExpress خطوة بخطوة</span>
+                      <span class="text-[11px] text-gray-400">اقتناص العروض واختيار البائعين الموثوقين والشحن السريع</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 14:30</span>
+                </div>
+
+                <!-- Lesson 22 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">22. الشراء من SHEIN خطوة بخطوة</span>
+                      <span class="text-[11px] text-gray-400">استيراد الأزياء والإكسسوارات واستخدام الكوبونات لزيادة الربح</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 13:50</span>
+                </div>
+
+                <!-- Lesson 23 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">23. الشراء من Amazon وكيفية اختيار البائع المناسب</span>
+                      <span class="text-[11px] text-gray-400">الشراء من أمازون وربط الطلبات بعناوين الشحن والتجميع</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 12:40</span>
+                </div>
+
+                <!-- Lesson 24 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-amber-400 flex-shrink-0">
+                      <i data-lucide="layers" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-amber-300 block">24. الشراء من eBay: اقتناص الصفقات وفحص تقييمات البائعين</span>
+                      <span class="text-[11px] text-gray-400">كيفية البحث عن العروض الحصرية والشحن الآمن عبر eBay</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 19:25</span>
+                </div>
+
+                <!-- Lesson 25 -->
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-brand-surface/70 border border-brand-border/50 hover:border-brand-orange/40 transition">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-card flex items-center justify-center text-brand-orange flex-shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-brand-orange"></i>
+                    </div>
+                    <div>
+                      <span class="text-xs sm:text-sm font-bold text-white block">25. مقارنة المنصات واختيار الأنسب حسب المنتج والميزانية</span>
+                      <span class="text-[11px] text-gray-400">دليل عملي لتحديد المنصة الأفضل لكل نوع منتج ورأس مال</span>
+                    </div>
+                  </div>
+                  <span class="text-xs text-blue-300 font-mono font-bold bg-brand-card px-2.5 py-1 rounded-lg border border-brand-border flex-shrink-0">~ 12:20</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Section CTA Hook -->
+        <div class="mt-12 text-center">
+          <button onclick="scrollToOffer()" class="inline-flex items-center gap-2 text-brand-orange hover:text-white font-bold text-sm sm:text-base border-b-2 border-brand-orange hover:border-white pb-1 transition cursor-pointer">
+            <span>احصل على حق الوصول الكامل لجميع الوحدات والدروس الآن</span>
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BONUSES SECTION ==================== -->
+    <section class="py-20 bg-brand-surface relative border-y border-brand-border/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14">
+          <span class="text-emerald-400 text-xs sm:text-sm font-bold uppercase tracking-wider">مكافآت مجانية للمشتركين اليوم</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">ستحصل أيضاً على هذه الهدايا مجاناً عند انضمامك الآن:</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">أدوات وقوالب عملية جاهزة توفر عليك مئات الساعات وتختصر عليك طريق التجارة والاستيراد.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6 border border-brand-border relative hover:border-amber-400/50 transition">
+            <div class="absolute top-4 left-4 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/30">
+              قيمة 40 د.ل (مجاناً)
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="message-square" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">قوالب سكريبتات التفاوض مع الموردين</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              رسائل ونماذج جاهزة باللغة الإنجليزية لمراسلة الموردين على Alibaba لطلب العينات وتخفيض الحد الأدنى للطلب (MOQ) والتفاوض على أفضل سعر.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border border-brand-border relative hover:border-amber-400/50 transition">
+            <div class="absolute top-4 left-4 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/30">
+              قيمة 35 د.ل (مجاناً)
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="calculator" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">شيت إكسيل تقييم المنتج بمعايير 100 نقطة</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              جدول إلكتروني ذكي تحسب فيه تكلفة الشحن الجوي/البحري ومصاريف الإعلان ونسبة الرجوع ليعطيك بدقة صافي ربحك في السوق الليبي قبل دفع أي مليم.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border border-brand-border relative hover:border-amber-400/50 transition">
+            <div class="absolute top-4 left-4 bg-emerald-500/20 text-emerald-400 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/30">
+              قيمة 50 د.ل (مجاناً)
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">دليل شركات الشحن الدولي والتوصيل المحلي بليبيا</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              قائمة بأبرز مكاتب الشحن الدولي من الصين إلى طرابلس وبنغازي ومصراتة، مع شركات التوصيل المحلي المعتمدة لإدارة الدفع عند الاستلام.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 text-center bg-brand-card/70 border border-brand-border p-4 rounded-xl max-w-2xl mx-auto">
+          <p class="text-sm text-gray-300">
+            🎁 <strong>إجمالي قيمة البونصات المجانية:</strong> <span class="text-amber-400 font-bold">125 د.ل (دينار ليبي)</span> تُمنح لك مجاناً بالكامل مع طلب الكورس اليوم.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. TESTIMONIALS (7 LIBYAN REVIEWS) ==================== -->
+    <section class="py-20 bg-brand-navy">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14">
+          <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-wider">آراء وتجارب حقيقية من مشتركينا في ليبيا 🇱🇾</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">ماذا يقول المشتركون عن محتوى الكورس؟</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2">انطباعات صادقة من مشتركين طبقوا خطوات الاستيراد والتجارة الإلكترونية داخل ليبيا.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Review 1: هشام -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "ماشاءالله كورس منضم وحاجه مدروسه ومتعوب عليها واستفدت منه 100% بمصدقيه الحمدالله .. وفقكم الله وجزاكم الله خير"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-orange to-amber-500 flex items-center justify-center font-bold text-white text-sm">
+                هـ
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">هشام</p>
+                <p class="text-xs text-gray-400">طرابلس • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2: منتصر -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "الله يبارك.. انصح به كل شخص عنده رغبه في التجارة الإلكترونية"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white text-sm">
+                م
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">منتصر</p>
+                <p class="text-xs text-gray-400">بنغازي • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3: محمد -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "السلام عليكم ورحمة الله وبركاته، بارك الله فيكم بأمانة كانت دورة قيمة ونسأل الله التوفيق لنا ولكم"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center font-bold text-white text-sm">
+                م
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">محمد</p>
+                <p class="text-xs text-gray-400">مصراتة • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4: خديجة -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "ماشاء الله الدوره دسمه وفيها كل شي والحق سعرها رخيص جدا جدا بالنسبه لكميه المعلومات الي فيها الحق متوقعتش ان يكون الموضوع بالسلاسه هذي او بطريقه الشرح البسيطه هذي بارك الله فيكم"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-600 to-rose-500 flex items-center justify-center font-bold text-white text-sm">
+                خ
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">خديجة</p>
+                <p class="text-xs text-gray-400">طرابلس • مشتركة في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5: صلاح -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "كورس ممتاز جداً بالذات للناس المبتدئين في التجارة الالكترونية وحتى لو كنت محترف حيزيد يعلمك حاجات مكنتش تعلمها ، للامانة ماشاء الله ."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-500 flex items-center justify-center font-bold text-white text-sm">
+                ص
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">صلاح</p>
+                <p class="text-xs text-gray-400">الزاوية • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 6: محمد -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "ما شاء الله دورة غنية بالمعلومات القيمة لاي شخص حاب يتعلم التجارة الالكترونية مع قروب لمشاركة الافكار وطرح الاسئلة بارك الله ف الاستاذ كنان والقائمين عليها ننصح اي حد حاب يخش لمجال التجارة الالكترونية يشترك فيها ومش حيندم"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-500 flex items-center justify-center font-bold text-white text-sm">
+                م
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">محمد</p>
+                <p class="text-xs text-gray-400">سبها • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 7: أنس -->
+          <div class="glass-card rounded-2xl p-6 border border-brand-border/80 hover:border-brand-orange/40 transition flex flex-col justify-between md:col-span-2 lg:col-span-3 max-w-2xl mx-auto w-full">
+            <div>
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </div>
+              <p class="text-gray-200 text-sm sm:text-base leading-relaxed mb-6">
+                "خير الكلام من قل ودل… كورس شامل، واضح بسيط، ربي يبارك في وقتك، ويكبر مشروعي يارب 🤲 أحسنت 👌👏"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-border/60">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center font-bold text-white text-sm">
+                أ
+              </div>
+              <div>
+                <p class="font-bold text-white text-sm">أنس</p>
+                <p class="text-xs text-gray-400">مصراتة • مشترك في الكورس</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FREQUENTLY ASKED QUESTIONS ==================== -->
+    <section class="py-20 bg-brand-surface border-t border-brand-border">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+          <span class="text-brand-orange text-xs sm:text-sm font-bold uppercase tracking-wider">إجابات واضحة ومباشرة</span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">الأسئلة الشائعة</h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2">كل ما يدور في ذهنك حول الشحن والاستيراد والتطبيق من داخل ليبيا.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="glass-card rounded-xl border border-brand-border overflow-hidden">
+            <button onclick="toggleFAQ(1)" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-brand-card/50 transition cursor-pointer">
+              <span class="font-bold text-white text-base sm:text-lg">هل الكورس يناسب شخصاً موجوداً في ليبيا ولا يملك خبرة مسبقة في الاستيراد؟</span>
+              <i data-lucide="plus" id="faq-icon-1" class="w-5 h-5 text-brand-orange transition-transform duration-300"></i>
+            </button>
+            <div id="faq-content-1" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/60 px-5 border-t border-brand-border/40">
+              <p class="py-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                نعم تماماً، الكورس مصمم خصيصاً للمبتدئين في ليبيا، ويبدأ معك من شرح واجهات المنصات خطوة بخطوة، مع تفصيل طرق الدفع المتاحة داخل ليبيا، وعناوين مستودعات شركات الشحن في الصين، وآلية الاستلام في مدينتك.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl border border-brand-border overflow-hidden">
+            <button onclick="toggleFAQ(2)" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-brand-card/50 transition cursor-pointer">
+              <span class="font-bold text-white text-base sm:text-lg">كم رأس المال المطلوب للبدء بعد مشاهدة الكورس؟</span>
+              <i data-lucide="plus" id="faq-icon-2" class="w-5 h-5 text-brand-orange transition-transform duration-300"></i>
+            </button>
+            <div id="faq-content-2" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/60 px-5 border-t border-brand-border/40">
+              <p class="py-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                يمكنك البدء باختبار الطلب بكميات صغيرة جداً (من 5 إلى 10 قطع) عبر منصات مثل AliExpress أو Shein أو حتى طلب عينات من Alibaba برأس مال تجريبي بسيط دون المخاطرة بمبالغ كبيرة.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl border border-brand-border overflow-hidden">
+            <button onclick="toggleFAQ(3)" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-brand-card/50 transition cursor-pointer">
+              <span class="font-bold text-white text-base sm:text-lg">كيف سأشاهد الدروس؟ وهل هي مسجلة؟</span>
+              <i data-lucide="plus" id="faq-icon-3" class="w-5 h-5 text-brand-orange transition-transform duration-300"></i>
+            </button>
+            <div id="faq-content-3" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/60 px-5 border-t border-brand-border/40">
+              <p class="py-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+                جميع الدروس مسجلة بجودة عالية ومرفوعة على منصة مخصصة للمشاهدة في أي وقت ومن الهاتف أو اللابتوب مع وصول دائم ومجاني لجميع الدروس الإضافية والتحديثات القادمة.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-xl border border-brand-border overflow-hidden">
+            <button onclick="toggleFAQ(4)" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-brand-card/50 transition cursor-pointer">
+              <span class="font-bold text-white text-base sm:text-lg">ما هي طرق الدفع المتاحة للاشتراك في الكورس؟</span>
+              <i data-lucide="plus" id="faq-icon-4" class="w-5 h-5 text-brand-orange transition-transform duration-300"></i>
+            </button>
+            <div id="faq-content-4" class="max-h-0 overflow-hidden accordion-content bg-brand-navy/60 px-5 border-t border-brand-border/40">
+              <div class="py-4 space-y-3">
+                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  كل وسائل الدفع متوفرة لتسهيل اشتراكك من أي مدينة داخل ليبيا: يمكنك الدفع <strong class="text-white">كاش</strong>، أو عبر <strong class="text-white">حوالة بنكية</strong>، أو الدفع الإلكتروني الفوري عبر <strong class="text-amber-400">لي باي (LYPay)</strong>، و<strong class="text-amber-400">وان باي (OnePay)</strong>، و<strong class="text-amber-400">البطاقات المصرفية المحلية</strong> (تداول، نمو، ادفع لي، وغيرها).
+                </p>
+                <!-- Place B: Libyan Payment Logos inside FAQ -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <div class="bg-white rounded-lg px-3 py-1.5 h-10 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://speedly.ly/payment/images/lypay.png" alt="LYPay لي باي" class="h-7 w-auto object-contain" onerror="this.src='https://placehold.co/80x32/FFFFFF/090D16?text=LYPay'">
+                  </div>
+                  <div class="bg-white rounded-lg px-3 py-1.5 h-10 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://cdn-bucket.ezone.ly/sites/d7c0a314-d968-418b-9b09-63db5edd3c32/1773277195859-16fcce3e.png" alt="OnePay وان باي" class="h-7 w-auto object-contain" onerror="this.src='https://placehold.co/80x32/FFFFFF/090D16?text=OnePay'">
+                  </div>
+                  <div class="bg-white rounded-lg px-3 py-1.5 h-10 flex items-center justify-center shadow-sm border border-gray-200">
+                    <img src="https://shop.alyam.com.ly/wp-content/uploads/2022/08/all-large.png" alt="البطاقات المصرفية الليبية" class="h-7 w-auto object-contain" onerror="this.src='https://placehold.co/130x32/FFFFFF/090D16?text=Cards'">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. FINAL CTA SECTION ==================== -->
+    <section id="final-cta" class="py-20 bg-gradient-to-b from-brand-navy via-brand-surface to-black relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 border-2 border-brand-orange/40 shadow-glow relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-60 h-60 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <span class="badge-gradient text-brand-orange text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full inline-block mb-4">
+            🖤🤍 عرض بمناسبة الجمعة البيضاء • لفترة محدودة
+          </span>
+
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
+            اغتنم عرض الجمعة البيضاء وابدأ مشروعك في الاستيراد اليوم
+          </h2>
+
+          <p class="text-gray-300 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
+            أكثر من 5 ساعات تدريبية مركزة تأخذك من شاشة المورد في الصين إلى تسليم الشحنة للزبون في مدينتك. احصل على الدورة كاملة مع جميع البونصات بسعر الجمعة البيضاء قبل انتهاء المؤقت.
+          </p>
+
+          <!-- Final CTA Live Countdown Timer -->
+          <div dir="ltr" class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto mb-8 font-mono">
+            <div class="bg-brand-navy/90 border border-brand-border rounded-xl py-2.5">
+              <span id="final-days" class="text-xl sm:text-2xl font-black text-white block leading-none">02</span>
+              <span class="text-[11px] text-gray-400 font-sans">يوم</span>
+            </div>
+            <div class="bg-brand-navy/90 border border-brand-border rounded-xl py-2.5">
+              <span id="final-hours" class="text-xl sm:text-2xl font-black text-white block leading-none">14</span>
+              <span class="text-[11px] text-gray-400 font-sans">ساعة</span>
+            </div>
+            <div class="bg-brand-navy/90 border border-brand-border rounded-xl py-2.5">
+              <span id="final-minutes" class="text-xl sm:text-2xl font-black text-amber-400 block leading-none">38</span>
+              <span class="text-[11px] text-gray-400 font-sans">دقيقة</span>
+            </div>
+            <div class="bg-brand-navy/90 border border-brand-border rounded-xl py-2.5">
+              <span id="final-seconds" class="text-xl sm:text-2xl font-black text-brand-orange block leading-none">45</span>
+              <span class="text-[11px] text-gray-400 font-sans">ثانية</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mb-8">
+            <span class="text-gray-400 line-through text-2xl">150 د.ل</span>
+            <span class="text-4xl sm:text-5xl font-black text-white">69 <span class="text-2xl sm:text-3xl font-extrabold text-brand-orange">د.ل</span></span>
+            <span class="bg-red-500/20 text-red-400 text-xs font-bold px-3 py-1 rounded-full border border-red-500/30">
+              متبقي 7 مقاعد فقط
+            </span>
+          </div>
+
+          <button onclick="openCheckoutModal()" class="pulse-glow w-full sm:w-auto min-w-[300px] bg-gradient-to-l from-brand-orange via-amber-500 to-brand-orange hover:opacity-95 text-white font-extrabold py-4 px-10 rounded-xl text-lg flex items-center justify-center gap-3 mx-auto shadow-xl transition active:scale-95 cursor-pointer">
+            <span>احجز مقعدك بعرض الجمعة البيضاء الآن</span>
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs sm:text-sm text-gray-300 bg-black/40 py-3.5 px-6 rounded-2xl border border-brand-border/60 max-w-xl mx-auto">
+            <i data-lucide="badge-check" class="w-6 h-6 text-emerald-400 flex-shrink-0"></i>
+            <span><strong>ضمان استرجاع لمدة 14 يوماً:</strong> إذا طبقت المحتوى ووجدت أنه لم يقدم لك قيمة عملية حقيقية، يمكنك استرداد أموالك بالكامل.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 11. FOOTER ==================== -->
+  <footer class="bg-black py-8 border-t border-brand-border/60 text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-3">
+      <p>© جميع الحقوق محفوظة لمنصة كورس التجارة الإلكترونية والاستيراد إلى ليبيا.</p>
+      <p class="text-[11px] text-gray-600 max-w-md mx-auto">
+        هذا الموقع غير تابع لشركات Alibaba أو Meta أو AliExpress. جميع العلامات التجارية هي ملك لأصحابها.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 12. FLOATING STICKY CTA ==================== -->
+  <div id="floating-bar" class="fixed bottom-0 inset-x-0 bg-brand-surface/95 border-t border-brand-border/80 backdrop-blur-md p-3 z-40 flex items-center justify-between sm:justify-center gap-4 transition-transform duration-300 translate-y-0">
+    <div class="text-right">
+      <div class="flex items-center gap-1.5">
+        <span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30">عرض الجمعة البيضاء</span>
+        <span class="text-xs text-gray-400 line-through">150 د.ل</span>
+        <span class="text-base font-black text-brand-orange">69 د.ل</span>
+      </div>
+      <span class="text-[10px] text-gray-400 hidden xs:inline">وصول مباشر لجميع الوحدات مع البونصات</span>
+    </div>
+
+    <button onclick="openCheckoutModal()" class="bg-brand-orange hover:bg-orange-600 text-white font-bold text-xs sm:text-sm py-2.5 px-5 rounded-lg flex items-center gap-1.5 shadow-md active:scale-95 transition cursor-pointer">
+      <span>احجز الآن فوراً</span>
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- ==================== 13. SIMPLIFIED WHATSAPP SEAT RESERVATION MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-brand-surface border border-brand-border rounded-2xl max-w-md w-full p-6 relative shadow-2xl animate-in fade-in duration-200">
+      
+      <button onclick="closeCheckoutModal()" class="absolute top-4 left-4 text-gray-400 hover:text-white p-1 rounded-full hover:bg-brand-card cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-right mb-5">
+        <div class="inline-flex items-center gap-2 text-[11px] text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold mb-1.5">
+          <span>🖤🤍 عرض بمناسبة الجمعة البيضاء</span>
+          <span class="text-gray-400 line-through">150 د.ل</span>
+          <span class="text-white font-black">69 د.ل</span>
+        </div>
+        <h3 class="text-xl font-bold text-white">تأكيد حجز المقعد</h3>
+        <p class="text-xs text-gray-400 mt-1">أدخل اسمك ورقم هاتفك لتأكيد الحجز مباشرة عبر واتساب</p>
+      </div>
+
+      <form onsubmit="handleCheckout(event)" class="space-y-4 text-right">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">الاسم الكامل</label>
+          <input type="text" id="cust-name" required placeholder="مثال: أحمد فرج" class="w-full bg-brand-navy border border-brand-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">رقم الهاتف / واتساب</label>
+          <input type="tel" id="cust-phone" required placeholder="مثال: 0910000000" dir="ltr" class="w-full bg-brand-navy border border-brand-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-gray-500 text-right focus:outline-none focus:border-emerald-500 transition">
+        </div>
+
+        <!-- Place C: Libyan Payment Methods Strip inside Checkout Modal -->
+        <div class="bg-brand-navy/90 border border-brand-border/80 rounded-xl p-3 text-center">
+          <p class="text-[11px] font-bold text-gray-200 mb-2">
+            وسائل الدفع المتاحة عند التأكيد:
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2.5 text-[10px] font-bold text-amber-300">
+            <span class="bg-brand-card border border-brand-border px-2 py-0.5 rounded">كاش</span>
+            <span class="bg-brand-card border border-brand-border px-2 py-0.5 rounded">حوالة بنكية</span>
+            <span class="bg-brand-card border border-brand-border px-2 py-0.5 rounded">LYPay</span>
+            <span class="bg-brand-card border border-brand-border px-2 py-0.5 rounded">OnePay</span>
+            <span class="bg-brand-card border border-brand-border px-2 py-0.5 rounded">بطاقة مصرفية</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <div class="bg-white rounded-lg px-2 py-1 h-8 flex items-center justify-center shadow-sm">
+              <img src="https://speedly.ly/payment/images/lypay.png" alt="LYPay" class="h-5 w-auto object-contain" onerror="this.src='https://placehold.co/70x26/FFFFFF/090D16?text=LYPay'">
+            </div>
+            <div class="bg-white rounded-lg px-2 py-1 h-8 flex items-center justify-center shadow-sm">
+              <img src="https://cdn-bucket.ezone.ly/sites/d7c0a314-d968-418b-9b09-63db5edd3c32/1773277195859-16fcce3e.png" alt="OnePay" class="h-5 w-auto object-contain" onerror="this.src='https://placehold.co/70x26/FFFFFF/090D16?text=OnePay'">
+            </div>
+            <div class="bg-white rounded-lg px-2 py-1 h-8 flex items-center justify-center shadow-sm">
+              <img src="https://shop.alyam.com.ly/wp-content/uploads/2022/08/all-large.png" alt="البطاقات المصرفية" class="h-5 w-auto object-contain" onerror="this.src='https://placehold.co/110x26/FFFFFF/090D16?text=Cards'">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-l from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-extrabold py-3.5 px-4 rounded-xl text-base flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-900/40 transition active:scale-95 mt-4 cursor-pointer">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.323.986.835.835l3.032-.892A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+          </svg>
+          <span>تأكيد الحجز عبر واتساب</span>
+        </button>
+      </form>
+
+      <div class="mt-4 text-center">
+        <span class="text-[11px] text-gray-400 flex items-center justify-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          سيتم تحويلك مباشرة إلى محادثة واتساب لتأكيد مقعدك
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed top-14 left-4 z-50 bg-brand-card border border-brand-orange text-white text-xs px-4 py-3 rounded-xl shadow-2xl hidden items-center gap-2 transition-all">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">تمت العملية بنجاح!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    lucide.createIcons();
+
+    // 1. White Friday Countdown Timer (Days, Hours, Minutes, Seconds)
+    function startCountdown() {
+      // 2 days, 14 hours, 38 minutes, 45 seconds
+      let totalSeconds = (2 * 86400) + (14 * 3600) + (38 * 60) + 45;
+
+      const ids = {
+        days: ['top-days', 'hero-days', 'final-days'],
+        hours: ['top-hours', 'hero-hours', 'final-hours'],
+        minutes: ['top-minutes', 'hero-minutes', 'final-minutes'],
+        seconds: ['top-seconds', 'hero-seconds', 'final-seconds']
+      };
+
+      function updateDisplay() {
+        const days = Math.floor(totalSeconds / 86400);
+        const hrs = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        ids.days.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(days).padStart(2, '0');
+        });
+        ids.hours.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(hrs).padStart(2, '0');
+        });
+        ids.minutes.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(mins).padStart(2, '0');
+        });
+        ids.seconds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(secs).padStart(2, '0');
+        });
+      }
+
+      updateDisplay();
+
+      setInterval(() => {
+        if (totalSeconds <= 0) {
+          totalSeconds = (2 * 86400) + (14 * 3600);
+        } else {
+          totalSeconds--;
+        }
+        updateDisplay();
+      }, 1000);
+    }
+
+    // 2. Accordion for Curriculum Modules (Dynamic Max-Height)
+    function toggleAccordion(id) {
+      const content = document.getElementById(`acc-content-${id}`);
+      const icon = document.getElementById(`acc-icon-${id}`);
+      
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+      // Close all other curriculum accordions
+      for (let i = 1; i <= 4; i++) {
+        const otherContent = document.getElementById(`acc-content-${i}`);
+        const otherIcon = document.getElementById(`acc-icon-${i}`);
+        if (otherContent) otherContent.style.maxHeight = null;
+        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+      }
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // 3. Accordion for FAQ
+    function toggleFAQ(id) {
+      const content = document.getElementById(`faq-content-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+      for (let i = 1; i <= 4; i++) {
+        const otherContent = document.getElementById(`faq-content-${i}`);
+        const otherIcon = document.getElementById(`faq-icon-${i}`);
+        if (otherContent) otherContent.style.maxHeight = null;
+        if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+      }
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.style.transform = 'rotate(45deg)';
+      }
+    }
+
+    // 4. Modal Handlers
+    function openCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('checkout-modal');
+      if (e.target === modal) {
+        closeCheckoutModal();
+      }
+    });
+
+    // 5. Scroll helper
+    function scrollToOffer() {
+      const offer = document.getElementById('hero-offer-box');
+      if (offer) {
+        offer.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 6. Handle Form Checkout & WhatsApp Redirect
+    // 6. Handle Form Checkout & Direct WhatsApp Redirect
+    function handleCheckout(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+
+      if (!name || !phone) {
+        showToast('يرجى إدخال الاسم ورقم الهاتف أولاً.');
+        return;
+      }
+
+      const message = `السلام عليكم، أريد تأكيد حجز مقعدي في كورس الاستيراد والتجارة الإلكترونية في ليبيا ضمن عرض الجمعة البيضاء (69 د.ل).%0A%0Aالاسم الكامل: ${encodeURIComponent(name)}%0Aرقم الهاتف: ${encodeURIComponent(phone)}%0Aوسائل الدفع المتاحة: كاش / حوالة بنكية / LYPay / OnePay / بطاقة مصرفية`;
+      window.open(`https://wa.me/218946118852?text=${message}`, '_blank');
+
+      closeCheckoutModal();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    window.onload = function() {
+      startCountdown();
+      // Auto-open unit 1 for instant preview
+      toggleAccordion(1);
+    }
+  </script>
+</body>
+</html>
